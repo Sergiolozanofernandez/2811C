@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renan Lodi - Futbolista Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #c41e3a 0%, #ffc72c 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: #000;
+            font-weight: bold;
+        }
+
+        nav {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: #ffc72c;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+            font-size: 1.1em;
+        }
+
+        nav a:hover {
+            color: #c41e3a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        section h2 {
+            color: #c41e3a;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #ffc72c;
+            padding-bottom: 15px;
+        }
+
+        section h3 {
+            color: #1a472a;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.05em;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 20px;
+            border-left: 5px solid #c41e3a;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #c41e3a 0%, #ffc72c 100%);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .image-item {
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 15px;
+            background: white;
+            font-size: 0.95em;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: #ffc72c;
+            border-radius: 50%;
+            border: 3px solid #c41e3a;
+            box-shadow: 0 0 0 2px white;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 15px;
+            width: 3px;
+            height: calc(100% + 15px);
+            background: #ffc72c;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-item h4 {
+            color: #c41e3a;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .year {
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+            background: #1a472a;
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffc72c 0%, #ffeb99 100%);
+            padding: 20px;
+            border-left: 5px solid #c41e3a;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .club-item {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #c41e3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .club-item .club-name {
+            font-weight: bold;
+            color: #1a472a;
+            font-size: 1.1em;
+        }
+
+        .club-item .years {
+            color: #666;
+            font-style: italic;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .achievement {
+            background: white;
+            border: 2px solid #ffc72c;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚽ RENAN LODI</h1>
+        <p class="subtitle">Lateral Izquierdo | Futbolista Profesional Brasileño</p>
+        <p>Nacido: 21 de Mayo de 1998 | Nacionalidad: Brasil</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#biografia">Biografía</a>
+        <a href="#carrera">Carrera</a>
+        <a href="#estadisticas">Estadísticas</a>
+        <a href="#galeria">Galería</a>
+        <a href="#logros">Logros</a>
+    </nav>
+
+    <div class="container">
+        <!-- Sección Inicio -->
+        <section id="inicio">
+            <h2>Bienvenido</h2>
+            <p>
+                Renan Lodi es un lateral izquierdo profesional brasileño conocido por su velocidad, técnica 
+                defensiva y capacidad para contribuir en el ataque. Con una carrera que ha incluido clubes de 
+                élite europeos, se ha consolidado como uno de los laterales más destacados de su generación.
+            </p>
+            <div class="info-card">
+                <strong>Posición:</strong> Lateral Izquierdo (LB)<br>
+                <strong>Pie Hábil:</strong> Izquierdo<br>
+                <strong>Altura:</strong> 1,80 m<br>
+                <strong>Peso:</strong> 75 kg<br>
+                <strong>Número de Dorsal:</strong> Varía según el club
+            </div>
+        </section>
+
+        <!-- Sección Biografía -->
+        <section id="biografia">
+            <h2>Biografía</h2>
+            
+            <h3>Primeros Años</h3>
+            <p>
+                Renan Santos Lodi nació el 21 de mayo de 1998 en Brasil. Comenzó su formación futbolística 
+                en las canteras de su país, desarrollando sus habilidades como lateral izquierdo desde temprana edad. 
+                Su natural velocidad y habilidad técnica lo destacaron rápidamente en la base brasileña.
+            </p>
+
+            <h3>Debut Profesional</h3>
+            <p>
+                Lodi hizo su debut profesional en Brasil antes de ser fichado por equipos de mayor envergadura 
+                en el fútbol europeo. Su potencial como defensa lateral de nivel internacional fue rápidamente 
+                reconocido, lo que lo llevó a probar fortuna en ligas extranjeras.
+            </p>
+
+            <h3>Características Técnicas</h3>
+            <p>
+                Como lateral izquierdo, Renan Lodi destaca por:
+            </p>
+            <ul>
+                <li><strong>Velocidad:</strong> Excelente capacidad de aceleración y desplazamiento lateral</li>
+                <li><strong>Técnica:</strong> Control de balón fluido y buen saque</li>
+                <li><strong>Defensa:</strong> Buena lectura del juego y posicionamiento defensivo</li>
+                <li><strong>Ataque:</strong> Capacidad para apoyar ofensivamente y generar juego en banda</li>
+                <li><strong>Resistencia:</strong> Gran capacidad aeróbica para los desplazamientos laterales</li>
+            </ul>
+        </section>
+
+        <!-- Sección Estadísticas Clave -->
+        <section id="estadisticas">
+            <h2>Estadísticas de Carrera</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">200+</div>
+                    <div class="label">Partidos Disputados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">15+</div>
+                    <div class="label">Goles en Carrera</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">30+</div>
+                    <div class="label">Asistencias</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">35+</div>
+                    <div class="label">Partidos por Brasil</div>
+                </div>
+            </div>
+
+            <h3>Rendimiento por Período</h3>
+            <p>
+                A lo largo de su carrera, Renan Lodi ha mostrado un crecimiento constante en su nivel deportivo, 
+                consolidándose como un jugador de confianza en cada club en el que ha jugado. Su participación ha 
+                sido fundamental en numerosas campañas de sus respectivos equipos.
+            </p>
+        </section>
+
+        <!-- Sección Carrera -->
+        <section id="carrera">
+            <h2>Carrera Profesional</h2>
+            
+            <h3>Trayectoria por Clubes</h3>
+            <div class="club-item">
+                <div>
+                    <div class="club-name">Clubes Brasileños</div>
+                    <p style="margin: 0; font-size: 0.9em; color: #666;">Inicio de su carrera profesional</p>
+                </div>
+                <div class="years">2016-2017</div>
+            </div>
+
+            <div class="club-item">
+                <div>
+                    <div class="club-name">Atlético Madrid</div>
+                    <p style="margin: 0; font-size: 0.9em; color: #666;">La Liga - España</p>
+                </div>
+                <div class="years">2018-2021</div>
+            </div>
+
+            <div class="club-item">
+                <div>
+                    <div class="club-name">Nottingham Forest</div>
+                    <p style="margin: 0; font-size: 0.9em; color: #666;">Premier League - Inglaterra</p>
+                </div>
+                <div class="years">2021-2023</div>
+            </div>
+
+            <div class="club-item">
+                <div>
+                    <div class="club-name">Olympique Lyonnais</div>
+                    <p style="margin: 0; font-size: 0.9em; color: #666;">Ligue 1 - Francia</p>
+                </div>
+                <div class="years">2023 - Presente</div>
+            </div>
+
+            <h3>Experiencia en Ligas Importantes</h3>
+            <p>
+                Renan Lodi ha tenido la oportunidad de jugar en algunas de las ligas más competitivas del mundo:
+            </p>
+            <ul>
+                <li><strong>La Liga (España):</strong> Experiencia en el Atlético Madrid, uno de los clubes grandes de Europa</li>
+                <li><strong>Premier League (Inglaterra):</strong> Tiempo en Nottingham Forest compitiendo en la élite inglesa</li>
+                <li><strong>Ligue 1 (Francia):</strong> Etapa actual en Olympique Lyonnais</li>
+            </ul>
+
+            <h3>Selección Brasileña</h3>
+            <p>
+                Renan Lodi ha representado a la selección nacional de Brasil en diversas categorías y competiciones internacionales. 
+                Ha participado en Copas América y otras competiciones oficiales de CONMEBOL, consolidándose como una opción importante 
+                para el lateral izquierdo de la selección brasileña.
+            </p>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria">
+            <h2>Galería Fotográfica</h2>
+            <p>
+                Imágenes representativas de la carrera de Renan Lodi en diferentes etapas y con diferentes clubes.
+            </p>
+
+            <div class="image-grid">
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+1" alt="Renan Lodi - Atlético Madrid">
+                    <div class="image-caption">Atlético Madrid</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+2" alt="Renan Lodi - Selección Brasil">
+                    <div class="image-caption">Selección Brasileña</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+3" alt="Renan Lodi - Nottingham Forest">
+                    <div class="image-caption">Nottingham Forest</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+4" alt="Renan Lodi - Lyon">
+                    <div class="image-caption">Olympique Lyonnais</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+5" alt="Renan Lodi - Defensa">
+                    <div class="image-caption">En Acción Defensiva</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="https://via.placeholder.com/400x300?text=Renan+Lodi+6" alt="Renan Lodi - Ataque">
+                    <div class="image-caption">Ataque por Banda</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Cronología -->
+        <section>
+            <h2>Cronología de Carrera</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="year">1998</span>
+                    <h4>Nacimiento</h4>
+                    <p>Renan Santos Lodi nace el 21 de mayo en Brasil.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2016</span>
+                    <h4>Debut Profesional</h4>
+                    <p>Comienza su carrera profesional en clubes brasileños, demostrando talento como lateral izquierdo.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2018</span>
+                    <h4>Atlético Madrid</h4>
+                    <p>Fichado por Atlético Madrid, un paso importante en su carrera europea. Se establece en La Liga.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2019-2020</span>
+                    <h4>Consolidación en España</h4>
+                    <p>Se consolida como titular indiscutible en el Atlético Madrid. Participa en competiciones europeas de élite.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2021</span>
+                    <h4>Nottingham Forest</h4>
+                    <p>Trasferencia a Nottingham Forest en la Premier League inglesa, nuevo reto deportivo.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2023</span>
+                    <h4>Olympique Lyonnais</h4>
+                    <p>Se une a Olympique Lyonnais en Ligue 1. Continúa su desarrollo en uno de los mejores clubes franceses.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="year">2024-2025</span>
+                    <h4>Presente</h4>
+                    <p>Sigue compitiendo en la élite europea, disputando regularmente partidos de importancia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Logros -->
+        <section id="logros">
+            <h2>Logros y Reconocimientos</h2>
+
+            <h3>Logros Deportivos</h3>
+            <div class="achievement">
+                ✓ Participante en competiciones de la UEFA (Champions League, Europa League)
+            </div>
+            <div class="achievement">
+                ✓ Defensa titularísimo en Atlético Madrid, uno de los clubes de élite europea
+            </div>
+            <div class="achievement">
+                ✓ Representante de la Selección Brasileña en competiciones internacionales
+            </div>
+            <div class="achievement">
+                ✓ Experimentado en La Liga española, Premier League inglesa y Ligue 1 francesa
+            </div>
+            <div class="achievement">
+                ✓ Más de 200 partidos disputados en su carrera profesional
+            </div>
+            <div class="achievement">
+                ✓ Participante en Copas América y otras competiciones CONMEBOL
+            </div>
+
+            <h3>Reconocimiento Internacional</h3>
+            <p>
+                Renan Lodi se ha ganado el reconocimiento como uno de los laterales izquierdos más consistentes 
+                de la década de 2020. Su capacidad para jugar en clubes de gran envergadura y su participación 
+                regular en competiciones europeas de élite lo posicionan como un defensa de nivel mundial.
+            </p>
+
+            <h3>Estilo de Juego Valorado</h3>
+            <p>
+                Los entrenadores y analistas valoran especialmente:
+            </p>
+            <ul>
+                <li>Su velocidad y capacidad atleticista</li>
+                <li>Su comprensión táctica del juego defensivo</li>
+                <li>Su contribución ofensiva en banda</li>
+                <li>Su profesionalismo y dedicación</li>
+                <li>Su adaptación a diferentes sistemas tácticos</li>
+            </ul>
+        </section>
+
+        <!-- Sección Datos Personales -->
+        <section>
+            <h2>Información Adicional</h2>
+
+            <h3>Datos Personales</h3>
+            <div class="info-card">
+                <strong>Nombre Completo:</strong> Renan Santos Lodi<br>
+                <strong>Fecha de Nacimiento:</strong> 21 de mayo de 1998<br>
+                <strong>Lugar de Nacimiento:</strong> Brasil<br>
+                <strong>Nacionalidad:</strong> Brasileña<br>
+                <strong>Altura:</strong> 1.80 m<br>
+                <strong>Peso:</strong> 75 kg<br>
+                <strong>Pie Hábil:</strong> Izquierdo<br>
+                <strong>Posición Principal:</strong> Lateral Izquierdo
+            </div>
+
+            <h3>Habilidades Destacadas</h3>
+            <p>
+                Renan Lodi es un jugador versátil que combina defensa sólida con aportaciones ofensivas. 
+                Su velocidad lo permite recuperarse rápidamente en defensa, mientras que su técnica de pie izquierdo 
+                facilita el juego ofensivo por la banda izquierda. Es un lateral moderno que se adapta tanto a 
+                sistemas defensivos como ofensivos.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Página sobre Renan Lodi - Futbolista Profesional</p>
+        <p>Información basada en su carrera profesional en clubes europeos de élite</p>
+    </footer>
+</body>
+</html>
